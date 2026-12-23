@@ -1,0 +1,11 @@
+@LANMessenger.Server_HostAddress = http://localhost:5215
+
+GET {{LANMessenger.Server_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{LANMessenger.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

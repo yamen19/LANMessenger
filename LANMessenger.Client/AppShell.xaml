@@ -1,0 +1,11 @@
+<Shell
+    x:Class="LANMessenger.Client.AppShell"
+    xmlns:local="clr-namespace:LANMessenger.Client"
+    Title="LAN Messenger">
+
+    <ShellContent
+        Title="الحساب"
+        ContentTemplate="{DataTemplate local:AuthPage}"
+        Route="AuthPage" />
+
+</Shell>

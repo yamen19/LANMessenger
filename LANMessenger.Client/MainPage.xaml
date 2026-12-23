@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="LANMessenger.Client.MainPage"
+    Title="المحادثة">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Grid ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Spacing="2">
+                <Label
+                    Text="LAN Messenger"
+                    FontSize="24"
+                    FontAttributes="Bold" />
+
+                <Label
+                    x:Name="StatusLabel"
+                    Text="جاري الاتصال..."
+                    FontSize="13"
+                    TextColor="Gray" />
+            </VerticalStackLayout>
+
+            <Button
+                Grid.Column="1"
+                Text="تسجيل الخروج"
+                Clicked="LogoutButton_Clicked"
+                VerticalOptions="Center" />
+        </Grid>
+
+        <CollectionView
+            x:Name="MessagesList"
+            VerticalOptions="Fill">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        Padding="10"
+                        Margin="3"
+                        MaximumWidthRequest="360"
+                        HorizontalOptions="Start"
+                        BackgroundColor="#F0F0F0"
+                        Stroke="Transparent"
+                        StrokeShape="RoundRectangle 14">
+                        <Border.Triggers>
+                            <DataTrigger
+                                TargetType="Border"
+                                Binding="{Binding IsMine}"
+                                Value="True">
+                                <Setter Property="HorizontalOptions" Value="End" />
+                                <Setter Property="BackgroundColor" Value="#D9FDD3" />
+                            </DataTrigger>
+                        </Border.Triggers>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label
+                                Text="{Binding Sender}"
+                                FontAttributes="Bold" />
+                            <Label
+                                Text="{Binding PrivateLabel}"
+                                IsVisible="{Binding IsPrivate}"
+                                FontSize="12"
+                                TextColor="#6A4C93" />
+                            <Label
+                                Text="{Binding Content}"
+                                FontSize="16"
+                                LineBreakMode="WordWrap" />
+                            <Label
+                                Text="{Binding Time}"
+                                FontSize="11"
+                                TextColor="Gray"
+                                HorizontalOptions="End" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <VerticalStackLayout Spacing="5">
+            <Label
+                Text="إرسال إلى"
+                FontSize="13"
+                TextColor="Gray" />
+            <Picker
+                x:Name="RecipientPicker"
+                Title="اختر الجميع أو مستلمًا خاصًا"
+                ItemDisplayBinding="{Binding Title}" />
+        </VerticalStackLayout>
+
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Entry
+                x:Name="MessageEntry"
+                Placeholder="اكتب رسالتك هنا..."
+                ReturnType="Send"
+                Completed="SendButton_Clicked" />
+            <Button
+                Grid.Column="1"
+                Text="إرسال"
+                Clicked="SendButton_Clicked" />
+        </Grid>
+
+    </VerticalStackLayout>
+
+</ContentPage>

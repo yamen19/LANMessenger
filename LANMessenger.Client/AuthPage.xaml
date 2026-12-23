@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="LANMessenger.Client.AuthPage"
+    Title="الحساب"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="28"
+            Spacing="16"
+            VerticalOptions="Center">
+
+            <Label
+                Text="LAN Messenger"
+                FontSize="30"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="ModeLabel"
+                Text="تسجيل الدخول"
+                FontSize="22"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="StatusLabel"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                TextColor="Gray" />
+
+            <Entry
+                x:Name="UsernameEntry"
+                Placeholder="اسم المستخدم"
+                MaxLength="32"
+                Keyboard="Text"
+                ReturnType="Next" />
+
+            <Entry
+                x:Name="DisplayNameEntry"
+                IsVisible="False"
+                Placeholder="الاسم المعروض"
+                MaxLength="100"
+                ReturnType="Next" />
+
+            <Entry
+                x:Name="PasswordEntry"
+                Placeholder="كلمة المرور (12 حرفًا على الأقل)"
+                IsPassword="True"
+                MaxLength="128"
+                ReturnType="Go" />
+
+            <Button
+                x:Name="SubmitButton"
+                Text="تسجيل الدخول"
+                Clicked="SubmitButton_Clicked" />
+
+            <Button
+                x:Name="ModeButton"
+                Text="ليس لديك حساب؟ أنشئ حسابًا"
+                Clicked="ModeButton_Clicked"
+                BackgroundColor="Transparent" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

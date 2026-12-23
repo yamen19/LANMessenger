@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="LANMessenger.Client/LANMessenger.Client.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="LANMessenger.Server/LANMessenger.Server.csproj" />
+  <Project Path="LANMessenger.Shared/LANMessenger.Shared.csproj" />
+</Solution>
